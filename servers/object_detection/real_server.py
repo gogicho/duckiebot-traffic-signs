@@ -94,8 +94,10 @@ def detection_loop():
             with _detection_lock:
                 _last_detections = result
 
-
-def _should_stop(detections, frame_h: int):
+def _should_stop(*args):
+    # Get the last two arguments (detections and frame_h)
+    detections = args[-2]
+    frame_h = args[-1]
     return student_should_stop(detections, frame_h)
 
 
@@ -124,11 +126,11 @@ def visualize(frame_bgr):
     elif lane_agent is not None:
         pwm_left, pwm_right = lane_agent.compute_commands(frame_rgb)
 
-        should_stop, reason = _should_stop(detections, det_agent.img_size if det_agent else frame_bgr.shape[0])
-        _stopped_by_det = should_stop
+        needs_stop, reason = _should_stop(detections, det_agent.img_size if det_agent else frame_bgr.shape[0])
+        _stopped_by_det = needs_stop
         _stop_reason    = reason
 
-        if running and not should_stop:
+        if running and not needs_stop:
             wheels.set_wheels_speed(pwm_left, pwm_right)
         else:
             wheels.set_wheels_speed(0.0, 0.0)

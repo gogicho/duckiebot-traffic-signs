@@ -2,8 +2,8 @@ extends CharacterBody3D
 
 @export var wheel_radius: float = 0.0318   # meters
 @export var baseline: float = 0.10         # meters
-@export var max_speed: float = 1.0         # m/s (simulation speed — 5× faster than a real Duckiebot)
-@export var max_turn_rate: float = 8.0   # Max radians/sec (match omega_max from calibration)
+@export var max_speed: float = 0.2         # m/s (matches real Duckiebot speed)
+@export var max_turn_rate: float = 1.6   # Max radians/sec (match omega_max from calibration)
 @export var WheelPort = 5002
 @export var CameraPort = 5001
 @export var  RotateOnStart = false

@@ -32,6 +32,7 @@ GODOT_DOWNLOAD_URLS = {
     'Darwin': f'https://github.com/godotengine/godot/releases/download/{GODOT_VERSION}-stable/Godot_v{GODOT_VERSION}-stable_macos.universal.zip',
 }
 
+
 godot_process = None
 
 
@@ -324,6 +325,7 @@ def _bot_host(target):
 def package_task(task_name):
     print(f"Packaging task: {task_name}")
     task_packages_dir = os.path.join(PROJECT_ROOT, 'tasks', task_name, 'packages')
+    # task_packages_dir = os.path.join(PROJECT_ROOT, 'tasks')
     config_dir = os.path.join(PROJECT_ROOT, 'config')
 
     if not os.path.exists(task_packages_dir):
@@ -335,22 +337,36 @@ def package_task(task_name):
             return None
         return tarinfo
 
-    task_models_dir = os.path.join(PROJECT_ROOT, 'tasks', task_name, 'models')
-    task_server_dir = os.path.join(PROJECT_ROOT, 'servers', task_name)
 
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w:gz') as tar:
         print(f"   Adding packages: tasks/{task_name}/packages/")
         tar.add(task_packages_dir, arcname=f'tasks/{task_name}/packages', filter=no_pycache)
+        
+        
+        servers_dir = os.path.join(PROJECT_ROOT, 'servers', task_name)
+        if os.path.exists(servers_dir):
+            print(f"   Adding servers: servers/")
+            tar.add(servers_dir, arcname=f'servers/{task_name}', filter=no_pycache)
         if os.path.exists(config_dir):
             print(f"   Adding configs: config/")
             tar.add(config_dir, arcname='config', filter=no_pycache)
-        if os.path.exists(task_models_dir):
-            print(f"   Adding models: tasks/{task_name}/models/")
-            tar.add(task_models_dir, arcname=f'tasks/{task_name}/models', filter=no_pycache)
-        if os.path.exists(task_server_dir):
-            print(f"   Adding server: servers/{task_name}/")
-            tar.add(task_server_dir, arcname=f'servers/{task_name}', filter=no_pycache)
+            
+            
+        templates_dir = os.path.join(PROJECT_ROOT, 'servers', 'templates')
+        if os.path.exists(templates_dir):
+            print(f"   Adding templates: servers/templates/")
+            tar.add(templates_dir, arcname='servers/templates', filter=no_pycache)
+
+        server_common = os.path.join(PROJECT_ROOT, 'servers', 'common.py')
+        if os.path.exists(server_common):
+            print(f"   Adding server common: servers/common.py")
+            tar.add(server_common, arcname='servers/common.py', filter=no_pycache)
+            
+        # task_models_dir = os.path.join(PROJECT_ROOT, 'tasks', task_name, 'models')
+        # if os.path.exists(task_models_dir):
+        #     print(f"   Adding models: tasks/{task_name}/models/")
+        #     tar.add(task_models_dir, arcname=f'tasks/{task_name}/models', filter=no_pycache)
 
     buf.seek(0)
     print("Package created!")

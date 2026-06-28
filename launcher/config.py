@@ -13,12 +13,26 @@ SCRIPTS_DIR = PROJECT_ROOT / 'scripts'
 GODOT_PROJECT = GODOT_DIR
 GODOT_SCENES = {
     'braitenberg': 'res://scenes/braitenberg.tscn',
-    'visual_lane_servoing': 'res://scenes/maps/lane_follower.tscn',
-    'introduction': 'res://scenes/maps/introduction.tscn',
-    'modcon': 'res://scenes/maps/Modconpath.tscn',
-    'navigator': 'res://scenes/maps/map_follower.tscn',
-    'object_detection': 'res://scenes/maps/lane_detect.tscn',
+    'visual_lane_servoing': 'res://scenes/map_follower.tscn',
+    'introduction': 'res://scenes/introduction.tscn',
+    'modcon': 'res://scenes/Modconpath.tscn',
+    'navigator': 'res://scenes/map_follower.tscn',
+    'object_detection': 'res://scenes/lane_detect2.tscn',
+    # 'sign_detection': 'res://scenes/sign_detect.tscn',  
+    # 'sign_detection':'res://scenes/lane_detect2.tscn',       # 'res://scenes/sign2.tscn',
+    # 'sign_detection': 'res://scenes/sign3obstacle.tscn',    # left turn goes into a bot - should stop, stop sign-ze amocnoba araa sachiro radgan mand manqana tua sxva mxares midis
+    # 'sign_detection': 'res://scenes/sign3.tscn',       # stationary bot at left - should cross
+     'sign_detection': 'res://scenes/sign2.tscn',
+    # 'sign_detection': 'res://scenes/sign3Right.tscn',    # bot to right - shouldn't cross
 }
+
+# sign_detect - lane_detect + additional things
+
+# lane_follower
+# duckietown_scene
+# testMap
+# DuckieRagdool
+
 
 DEFAULT_WEB_PORT = 5000
 DEFAULT_DEPLOY_PORT = 8000

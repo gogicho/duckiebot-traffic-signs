@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cqumoqttasr0a"]
+
+[ext_resource type="PackedScene" uid="uid://by8pqr474iaqj" path="res://scenes/duckie_bot.tscn" id="1_h126k"]
+[ext_resource type="Environment" uid="uid://xlfv0dsmbfcm" path="res://Environment.tres" id="2_t8tjl"]
+[ext_resource type="Texture2D" uid="uid://d3w6b510itg4t" path="res://scenes/sign.png" id="3_eqtro"]
+[ext_resource type="PackedScene" uid="uid://3d3mqjeeyhw6" path="res://scenes/IntroductionBase.tscn" id="5_du2b5"]
+[ext_resource type="Texture2D" uid="uid://d2685gekkrl8r" path="res://scenes/turn_left_with_tag.png" id="6_tleft"]
+[ext_resource type="Texture2D" uid="uid://b5rh3c0ac6fpy" path="res://scenes/yield_with_tag.png" id="7_yield"]
+[ext_resource type="Texture2D" uid="uid://enfi7ymyij17" path="res://scenes/tjunction_with_tag.png" id="8_tjct"]
+[ext_resource type="Texture2D" uid="uid://ckil0um6r0lvr" path="res://scenes/turn_right_with_tag.png" id="9_tright"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_b05od"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tkgvi"]
+albedo_texture = ExtResource("3_eqtro")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4uon1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tleft"]
+albedo_texture = ExtResource("6_tleft")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tright"]
+albedo_texture = ExtResource("9_tright")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyield"]
+albedo_texture = ExtResource("7_yield")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjct"]
+albedo_texture = ExtResource("8_tjct")
+
+[node name="MapFollower" type="Node3D" unique_id=1690158760]
+
+[node name="DuckieBot" parent="." unique_id=865415826 instance=ExtResource("1_h126k")]
+transform = Transform3D(0.9977303, 0, -0.06733614, 0, 1, 0, 0.06733614, 0, 0.9977303, 5.5704403, 0.044506483, 4.244176)
+WheelPort = 5011
+CameraPort = 5011
+
+[node name="TopView" type="Camera3D" parent="DuckieBot" unique_id=749825057]
+transform = Transform3D(1.0000002, 0, 0, 0, 0.760406, 0.64944804, 0, -0.6494482, 0.7604062, 0, 0.549, 0.679)
+environment = ExtResource("2_t8tjl")
+
+[node name="Terrain" type="Node3D" parent="." unique_id=326204474]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" unique_id=1304902440]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" unique_id=1962863796]
+shape = SubResource("WorldBoundaryShape3D_b05od")
+
+[node name="NavigationObstacle3D" type="NavigationObstacle3D" parent="." unique_id=2130121707]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1754924046]
+transform = Transform3D(-0.0027617859, 0.009048454, -0.0039513074, -2.2850856e-05, -0.00045216852, -0.07945705, -0.042652637, -0.0005856508, 0.00029841764, 4.550152, 0.09776452, 2.8110833)
+material_override = SubResource("StandardMaterial3D_tkgvi")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=867727638]
+transform = Transform3D(1.0000001, -9.313226e-10, 0, -2.9802322e-08, 1, -3.7252903e-08, 0, 2.8558134e-10, 1.0000001, -0.01222229, 0.88739014, -0.005045891)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=185433653]
+transform = Transform3D(0.8367586, -0.0019463426, 0.035405986, 0.1802536, 0.009148713, -0.09513277, -0.016488943, 0.001241127, 0.756775, -2.0888672, 132.61526, -0.4152937)
+material_override = SubResource("StandardMaterial3D_tkgvi")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D/MeshInstance3D" unique_id=1039173339]
+
+[node name="KiuPathObj" parent="." unique_id=1908243731 instance=ExtResource("5_du2b5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.261838, 0.009791809, 4.8691826)
+
+[node name="TurnLeftSign" type="MeshInstance3D" parent="." unique_id=1754924047]
+transform = Transform3D(-0.04273878, 0.00010422169, 0.00032652318, -0.00019963905, -0.0004517614, -0.07945636, -0.0004813294, -0.009066807, 0.003962736, 5.1925383, 0.0935667, 2.7720292)
+material_override = SubResource("StandardMaterial3D_tleft")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="TurnRightSign" type="MeshInstance3D" parent="." unique_id=1754924048]
+transform = Transform3D(0.041002408, 0.0006652166, -0.0003315432, -2.1984897e-05, -0.0004350333, -0.07644597, -0.0031367978, 0.008698373, -0.0037979526, 4.520828, 0.090294674, 3.364865)
+material_override = SubResource("StandardMaterial3D_tright")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="YieldSign" type="MeshInstance3D" parent="." unique_id=1754924049]
+transform = Transform3D(0.004424544, -0.009018697, 0.003936647, -2.2850854e-05, -0.00045216846, -0.079457045, 0.042512324, 0.0009383935, -0.000452423, 5.7353015, 0.10274948, 0.93480265)
+material_override = SubResource("StandardMaterial3D_tyield")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="TJunctionSign" type="MeshInstance3D" parent="." unique_id=1754924050]
+transform = Transform3D(0.0427395, -9.744634e-05, 0, -2.2850856e-05, -0.0004521685, -0.07945705, 0.00045820436, 0.009066863, -0.0039625596, 5.709204, 0.096221685, 3.3686116)
+material_override = SubResource("StandardMaterial3D_tjct")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1342242373]
+transform = Transform3D(1, 0, 0, 0, 0.0074698986, 0.9999721, 0, -0.9999721, 0.0074698986, -1.0819607, 10.15756, 0)
+
+[node name="TurnLeftSign2" type="MeshInstance3D" parent="." unique_id=1464748638]
+transform = Transform3D(-0.004850891, 0.0090090595, -0.0038911083, -0.00019963906, -0.00045176139, -0.07945636, -0.042465333, -0.0010269973, 0.0008180307, 6.34513, 0.0935667, 0.43439907)
+material_override = SubResource("StandardMaterial3D_tleft")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="TJunctionSign2" type="MeshInstance3D" parent="." unique_id=1302380349]
+transform = Transform3D(0.0427395, -9.744634e-05, 0, -2.2850856e-05, -0.0004521685, -0.07945705, 0.00045820436, 0.009066863, -0.0039625596, 6.3108716, 0.092196465, 0.9752672)
+material_override = SubResource("StandardMaterial3D_tjct")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="TJunctionSign3" type="MeshInstance3D" parent="." unique_id=1299817989]
+transform = Transform3D(0.0427395, -9.744634e-05, 0, -2.2850856e-05, -0.0004521685, -0.07945705, 0.00045820436, 0.009066863, -0.0039625596, 5.709204, 0.096221685, 3.3686116)
+material_override = SubResource("StandardMaterial3D_tjct")
+mesh = SubResource("PlaneMesh_4uon1")
+
+[node name="TJunctionSign4" type="MeshInstance3D" parent="." unique_id=2009200012]
+transform = Transform3D(0.0427395, -9.744634e-05, 0, -2.2850856e-05, -0.0004521685, -0.07945705, 0.00045820436, 0.009066863, -0.0039625596, 5.709204, 0.096221685, 3.3686116)
+material_override = SubResource("StandardMaterial3D_tjct")
+mesh = SubResource("PlaneMesh_4uon1")
